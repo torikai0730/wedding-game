@@ -1,35 +1,103 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f0e5">
   <title>WEDDING GACHA | 2027.03.06</title>
   <link rel="stylesheet" href="./style.css">
+  <script src="./memories.js" defer></script>
   <script src="./game.js" defer></script>
 </head>
 <body>
   <main class="app">
-    <p class="date">MARCH 6, 2027</p>
-    <h1>WEDDING<br>GACHA</h1>
-    <p class="subtitle">ふたりの思い出が当たる特別なガチャ</p>
+    <section id="intro" class="intro" aria-label="ゲームの説明" hidden>
+      <p class="eyebrow">WEDDING GACHA · 2027.03.06</p>
 
-    <section class="machine" aria-label="ガチャゲーム">
-      <div class="symbol" id="symbol">✦</div>
-      <p id="message" aria-live="polite">
-        ボタンを押して思い出を引こう！
-      </p>
-      <div id="result" class="result" hidden>
-        <span id="rarity" class="rarity"></span>
-        <h2 id="result-title"></h2>
-        <p id="episode"></p>
+      <article class="slide" data-slide="0">
+        <p class="slide-tag">01 / HOW TO PLAY</p>
+        <h1>ふたりの思い出ガチャ</h1>
+        <div class="photo-placeholder" aria-label="新郎新婦の写真を後から追加する場所">
+          <span class="photo-mark">♡</span>
+          <span>新郎新婦の写真は、後日追加予定</span>
+        </div>
+        <p class="slide-lead">ボタンを押すだけ。ふたりや友人との思い出が登場！</p>
+        <p class="slide-body">昔のエピソードや、ちょっと恥ずかしい「迷作」も。<br>ガチャは何度でも引けます。</p>
+      </article>
+
+      <article class="slide" data-slide="1" hidden>
+        <p class="slide-tag">02 / RARITY GUIDE</p>
+        <h1>レア度は5種類</h1>
+        <p class="slide-body">何が出るかは運次第！</p>
+        <div class="rarity-list">
+          <div class="rarity-row"><span class="rarity-chip sssr">SSSR <small>0.3%</small></span><span>SECRET — 当たってからのお楽しみ。</span></div>
+          <div class="rarity-row"><span class="rarity-chip ssr">SSR <small>2.7%</small></span><span>ささやかだけど、ちょっと嬉しい景品</span></div>
+          <div class="rarity-row"><span class="rarity-chip sr">SR <small>15%</small></span><span>ちょっとレアな思い出</span></div>
+          <div class="rarity-row"><span class="rarity-chip r">R <small>37%</small></span><span>ふたりの何気ない思い出</span></div>
+          <div class="rarity-row"><span class="rarity-chip meisaku">迷作 <small>45%</small></span><span>なぜ残っていたのか分からない写真たち</span></div>
+        </div>
+      </article>
+
+      <article class="slide" data-slide="2" hidden>
+        <p class="slide-tag">03 / IMPORTANT</p>
+        <h1>景品が当たった方へ</h1>
+        <div class="notice-items">
+          <p><strong>① スクショを保存</strong><br>当選画面と当選番号を必ず保存してください。</p>
+          <p><strong>② メールで申請</strong><br>当選画面のボタンからメールを作成できます。起動しない場合はスクショを新郎新婦へ送ってください。</p>
+          <p><strong>③ 景品は先着順・数量限定</strong><br>当選しても引換が確約されるわけではありません。申請の受付順で新郎新婦が確認します。</p>
+          <p><strong>④ 交換は各レア度1人1件</strong><br>SSSR・SSRはそれぞれ1件まで。複数当選した場合、希望の景品は後日確認します。</p>
+        </div>
+      </article>
+
+      <div class="intro-navigation">
+        <div class="dots" aria-label="説明の進行状況"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="nav-buttons">
+          <button id="introBack" class="outline-button" type="button">戻る</button>
+          <button id="introNext" class="primary-button" type="button">次へ</button>
+        </div>
       </div>
     </section>
 
-    <button id="draw-button" type="button">
-      ガチャを引く
-    </button>
-    <p class="counter">ガチャ回数：<span id="count">0</span>回</p>
-    <p class="footer">THANK YOU FOR CELEBRATING WITH US</p>
+    <section id="game" class="game" aria-label="結婚式ガチャ" hidden>
+      <header class="game-header">
+        <p class="eyebrow">2027.03.06 · WEDDING GACHA</p>
+        <h1>WEDDING<br>GACHA</h1>
+        <p class="subtitle">ふたりの思い出が当たる特別なガチャ</p>
+        <button id="showHelp" class="text-button" type="button">遊び方・ルールを見る</button>
+      </header>
+
+      <section class="machine" aria-live="polite">
+        <div id="symbol" class="symbol" aria-hidden="true">✦</div>
+        <p id="message" class="message">ボタンを押して思い出を引こう！</p>
+
+        <div id="result" class="result" hidden>
+          <span id="rarityLabel" class="rarity-chip"></span>
+          <h2 id="resultTitle"></h2>
+          <img id="resultImage" alt="" hidden>
+          <p id="resultEpisode" class="episode"></p>
+
+          <section id="prizeArea" class="prize-area" hidden>
+            <p id="prizeTerms" class="prize-terms"></p>
+            <div class="ticket-id">当選番号 <strong id="ticketId"></strong></div>
+            <p class="screenshot-hint">まずこの当選画面をスクリーンショットで保存してください。</p>
+            <button id="emailButton" class="primary-button" type="button">メールで当選申請する</button>
+            <button id="copyButton" class="outline-button" type="button">当選情報をコピー</button>
+            <p id="emailHint" class="tiny-note"></p>
+            <p class="tiny-note">メールが開かない場合は、スクショを新郎新婦に送ってください。申請先着順・数量限定です。</p>
+          </section>
+        </div>
+      </section>
+
+      <button id="drawButton" class="primary-button draw-button" type="button">ガチャを引く</button>
+      <p class="counter">ガチャ回数：<span id="drawCount">0</span>回</p>
+      <button id="showHistory" class="text-button" type="button" hidden>獲得した景品を見る</button>
+      <section id="history" class="history" hidden>
+        <h2>この端末の当選履歴</h2>
+        <p class="tiny-note">履歴はこのブラウザにのみ保存されます。スクショも必ず保存してください。</p>
+        <div id="historyList"></div>
+      </section>
+      <p class="footer">THANK YOU FOR CELEBRATING WITH US</p>
+    </section>
   </main>
 </body>
 </html>

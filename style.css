@@ -1,117 +1,88 @@
-﻿:root {
-  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
-  color: #514337;
-  background: #f8f3eb;
+:root {
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  color: #54493e;
+  background: #f7f0e5;
+  font-synthesis: none;
 }
-
 * { box-sizing: border-box; }
-
-body {
-  min-height: 100vh;
-  margin: 0;
-  display: grid;
-  place-items: center;
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; }
+.app { width: min(100%, 480px); margin: 0 auto; padding: 22px 18px max(20px, env(safe-area-inset-bottom)); }
+.eyebrow { text-align: center; color: #947d58; font: 11px Georgia, serif; letter-spacing: 2px; margin: 8px 0 20px; }
+h1 { font: normal clamp(29px, 8vw, 43px)/1.17 Georgia, serif; color: #5d4a33; letter-spacing: 1px; text-align: center; margin: 12px 0; }
+button { font: inherit; cursor: pointer; min-height: 44px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible { outline: 3px solid #3c6f9d; outline-offset: 3px; }
+.primary-button, .outline-button { border-radius: 999px; padding: 11px 18px; font-size: 14px; font-weight: 700; }
+.primary-button { border: 1px solid #9c794c; background: #9c794c; color: #fff; }
+.outline-button { border: 1px solid #aa9273; color: #755a3d; background: #fffdfa; }
+.text-button { border: 0; background: none; padding: 6px 8px; text-decoration: underline; color: #806b50; font-size: 12px; }
+.intro { background: #fffdf9; padding: 16px 17px 20px; min-height: min(750px, calc(100dvh - 44px)); display: flex; flex-direction: column; border: 1px solid #e6d8c4; border-radius: 18px; box-shadow: 0 6px 24px #6e56301a; }
+.slide { flex: 1; }
+.slide-tag { color: #a08357; text-align: center; letter-spacing: 2px; font: 11px Georgia, serif; margin: 15px 0 14px; }
+.slide-lead { color: #5b4b3e; text-align: center; font-size: 16px; line-height: 1.8; font-weight: 700; }
+.slide-body { text-align: center; color: #7f6e5c; font-size: 13px; line-height: 1.85; }
+.photo-placeholder { margin: 22px auto; height: 180px; max-width: 290px; border: 1px dashed #cbbda6; background: #f3eadc; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: #9c896c; }
+.photo-mark { font: 64px Georgia, serif; color: #b5986a; }
+.rarity-list { margin: 25px 0; display: grid; gap: 9px; }
+.rarity-row { display: grid; grid-template-columns: 104px 1fr; gap: 10px; align-items: center; font-size: 12px; line-height: 1.45; color: #625142; }
+.rarity-chip { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 29px; padding: 6px 9px; border-radius: 8px; font-weight: 800; color: white; background: #a29a8c; font-size: 14px; }
+.rarity-chip small { font-size: 11px; font-weight: 500; }
+.rarity-chip.sssr { background: linear-gradient(120deg, #a77a2f, #dfc078, #a77a2f); color: #30271b; }
+.rarity-chip.ssr { background: #9b72b7; }
+.rarity-chip.sr { background: #607eaf; }
+.rarity-chip.r { background: #718b74; }
+.rarity-chip.meisaku { background: #7e766e; }
+.notice-items { margin: 18px 0 12px; display: grid; gap: 8px; }
+.notice-items p { background: #f5efe5; border-radius: 9px; font-size: 12px; line-height: 1.7; padding: 11px 12px; margin: 0; }
+.notice-items strong { color: #705336; font-size: 13px; }
+.intro-navigation { padding-top: 14px; }
+.dots { display: flex; justify-content: center; gap: 7px; margin-bottom: 16px; }
+.dot { width: 7px; height: 7px; border-radius: 100%; background: #d7cbb8; }
+.dot.active { background: #997349; }
+.nav-buttons { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.game-header { text-align: center; }
+.game-header .eyebrow { margin: 4px 0 10px; }
+.game-header h1 { margin: 10px 0; }
+.subtitle { font-size: 13px; margin: 0 0 4px; }
+.machine { background: #fffdf9; border: 1px solid #e3d6c3; border-radius: 18px; padding: 20px 18px; min-height: 220px; margin: 15px 0 14px; text-align: center; }
+.symbol { color: #ad8a52; font: 45px/1 Georgia, serif; margin: 7px 0 11px; }
+.spinning { animation: spin .3s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.message { font-size: 13px; margin: 10px 0; }
+.result { animation: appear .35s ease-out; }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+#rarityLabel { min-width: 80px; }
+#resultTitle { font-size: 19px; line-height: 1.35; margin: 12px 0 8px; }
+#resultImage { width: 100%; max-height: 190px; object-fit: contain; border-radius: 10px; margin: 10px 0; }
+.episode { font-size: 13px; line-height: 1.7; margin: 8px 0; }
+.prize-area { display: grid; gap: 8px; border-top: 1px solid #e3d8c9; margin-top: 12px; padding-top: 12px; }
+.prize-terms { margin: 0; color: #665644; font-size: 12px; line-height: 1.65; }
+.ticket-id { padding: 9px; border-radius: 9px; background: #f1e8da; font-size: 11px; }
+.ticket-id strong { display: block; font-size: 14px; overflow-wrap: anywhere; letter-spacing: 1px; margin-top: 3px; }
+.screenshot-hint { color: #8b5739; font-size: 12px; font-weight: 700; margin: 1px 0 4px; }
+.prize-area button { width: 100%; }
+.tiny-note { font-size: 11px; line-height: 1.55; color: #807363; margin: 2px 0; }
+.draw-button { width: 100%; }
+.counter, .footer { text-align: center; color: #8f7e67; font-size: 12px; }
+.footer { margin: 30px 0 4px; font: 10px Georgia, serif; letter-spacing: 1px; }
+#showHistory { display: block; margin: 8px auto; }
+.history { border: 1px solid #e3d8c9; border-radius: 12px; background: #fffdf9; padding: 13px; margin: 12px 0; }
+.history h2 { font-size: 15px; margin: 0 0 7px; }
+.history-item { width: 100%; margin-top: 7px; padding: 9px; text-align: left; background: #f6f0e6; border: 1px solid #e3d8c9; border-radius: 9px; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.game.has-prize .game-header h1 { font-size: 25px; line-height: 1; margin: 4px 0; }
+.game.has-prize .game-header .subtitle { display: none; }
+.game.has-prize .symbol { font-size: 27px; margin: 0 0 6px; }
+.game.has-prize .machine { margin: 9px 0; padding: 12px 16px; }
+.game.has-prize #resultTitle { font-size: 17px; margin: 7px 0; }
+.game.has-prize .message { margin: 5px 0; }
+@media (max-width: 360px) {
+  .app { padding: 10px; }
+  .intro { padding: 12px; }
+  .rarity-row { grid-template-columns: 90px 1fr; font-size: 11px; }
+  .rarity-chip { font-size: 12px; }
+  .notice-items p { padding: 8px; }
 }
-
-.app {
-  width: min(100%, 460px);
-  padding: 40px 24px;
-  text-align: center;
-}
-
-.date {
-  font-size: 12px;
-  letter-spacing: 4px;
-  color: #9a8569;
-}
-
-h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(36px, 9vw, 52px);
-  font-weight: normal;
-  letter-spacing: 3px;
-  line-height: 1.2;
-  margin: 18px 0;
-}
-
-.subtitle { font-size: 13px; }
-
-.machine {
-  background: white;
-  border: 1px solid #e5d7c1;
-  border-radius: 18px;
-  padding: 35px 20px;
-  margin: 30px 0 20px;
-  min-height: 270px;
-}
-
-.symbol {
-  font-size: 65px;
-  color: #bb975e;
-  margin-bottom: 15px;
-}
-
-.spinning {
-  animation: spin .35s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-#message { font-size: 14px; }
-
-.result { animation: appear .45s ease-out; }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.rarity {
-  display: inline-block;
-  padding: 5px 18px;
-  border-radius: 20px;
-  color: white;
-  font-weight: bold;
-  background: #a1a1a1;
-}
-
-.rarity.SSR { background: #c6a044; }
-.rarity.SR { background: #9a6ab7; }
-.rarity.R { background: #648dc2; }
-.rarity.N { background: #929292; }
-
-#result-title { font-size: 19px; margin-top: 18px; }
-#episode { font-size: 14px; line-height: 1.8; }
-
-button {
-  width: 100%;
-  padding: 17px;
-  border: none;
-  border-radius: 30px;
-  background: #a88657;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:disabled { opacity: .5; cursor: not-allowed; }
-
-button:focus-visible {
-  outline: 3px solid #514337;
-  outline-offset: 3px;
-}
-
-.counter { font-size: 13px; color: #8d806e; }
-.footer {
-  margin-top: 48px;
-  color: #ad9b83;
-  font: 10px Georgia, serif;
-  letter-spacing: 2px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .spinning, .result { animation: none; }
 }
