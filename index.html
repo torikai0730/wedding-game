@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WEDDING GACHA | 2027.03.06</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <p class="date">MARCH 6, 2027</p>
+    <h1>WEDDING<br>GACHA</h1>
+    <p class="subtitle">ふたりの思い出が当たる特別なガチャ</p>
+
+    <section class="machine" aria-label="ガチャゲーム">
+      <div class="symbol" id="symbol">✦</div>
+      <p id="message" aria-live="polite">
+        ボタンを押して思い出を引こう！
+      </p>
+      <div id="result" class="result" hidden>
+        <span id="rarity" class="rarity"></span>
+        <h2 id="result-title"></h2>
+        <p id="episode"></p>
+      </div>
+    </section>
+
+    <button id="draw-button" type="button">
+      ガチャを引く
+    </button>
+    <p class="counter">ガチャ回数：<span id="count">0</span>回</p>
+    <p class="footer">THANK YOU FOR CELEBRATING WITH US</p>
+  </main>
+</body>
+</html>

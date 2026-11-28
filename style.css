@@ -1,0 +1,117 @@
+﻿:root {
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  color: #514337;
+  background: #f8f3eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+}
+
+.app {
+  width: min(100%, 460px);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.date {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #9a8569;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 9vw, 52px);
+  font-weight: normal;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+.subtitle { font-size: 13px; }
+
+.machine {
+  background: white;
+  border: 1px solid #e5d7c1;
+  border-radius: 18px;
+  padding: 35px 20px;
+  margin: 30px 0 20px;
+  min-height: 270px;
+}
+
+.symbol {
+  font-size: 65px;
+  color: #bb975e;
+  margin-bottom: 15px;
+}
+
+.spinning {
+  animation: spin .35s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#message { font-size: 14px; }
+
+.result { animation: appear .45s ease-out; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rarity {
+  display: inline-block;
+  padding: 5px 18px;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+  background: #a1a1a1;
+}
+
+.rarity.SSR { background: #c6a044; }
+.rarity.SR { background: #9a6ab7; }
+.rarity.R { background: #648dc2; }
+.rarity.N { background: #929292; }
+
+#result-title { font-size: 19px; margin-top: 18px; }
+#episode { font-size: 14px; line-height: 1.8; }
+
+button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 30px;
+  background: #a88657;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+button:focus-visible {
+  outline: 3px solid #514337;
+  outline-offset: 3px;
+}
+
+.counter { font-size: 13px; color: #8d806e; }
+.footer {
+  margin-top: 48px;
+  color: #ad9b83;
+  font: 10px Georgia, serif;
+  letter-spacing: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinning, .result { animation: none; }
+}
